@@ -1,0 +1,15 @@
+# Backend
+identity-portal-backend/node_modules
+identity-portal-backend/.env
+
+# Frontend
+identity-portal-frontend/node_modules
+identity-portal-frontend/.angular
+identity-portal-frontend/dist
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

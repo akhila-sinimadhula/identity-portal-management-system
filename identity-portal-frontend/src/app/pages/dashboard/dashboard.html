@@ -1,0 +1,35 @@
+<h1>Dashboard</h1>
+
+<h3>
+  Welcome {{ user.name }}
+</h3>
+
+<p>
+  Role: {{ role }}
+</p>
+
+<br>
+
+<button (click)="goToProfile()">
+  My Profile
+</button>
+
+<br><br>
+
+<button
+  *ngIf="role === 'Admin'"
+  (click)="goToUsers()">
+
+  Manage Users
+
+</button>
+
+<br><br>
+<button *ngIf="role === 'Admin' || role === 'Manager'"
+        routerLink="/users">
+  View Users
+</button>
+
+<button (click)="logout()">
+  Logout
+</button>

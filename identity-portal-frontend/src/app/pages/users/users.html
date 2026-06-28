@@ -1,0 +1,69 @@
+
+<h1>Users List</h1>
+
+<button
+  *ngIf="isAdmin"
+  routerLink="/add-user">
+
+  Add User
+
+</button>
+
+<br><br>
+
+<table border="1" width="100%">
+
+  <thead>
+
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+
+      <th *ngIf="isAdmin">
+        Actions
+      </th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let user of users">
+
+      <td>{{ user.id }}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.role }}</td>
+
+      <td>
+
+  <button
+    *ngIf="isAdmin"
+    (click)="editUser(user)">
+    Edit
+  </button>
+
+  <button
+    *ngIf="isAdmin"
+    type="button"
+    (click)="deleteUser(user.id!)">
+    Delete
+  </button>
+
+</td>
+
+    </tr>
+
+  </tbody>
+ 
+</table>
+
+<br><br>
+ 
+<button routerLink="/dashboard">
+  Back to Dashboard
+</button> 
+        
+                      
